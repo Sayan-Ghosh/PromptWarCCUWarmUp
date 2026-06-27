@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Cooking To-Do List</title>
+    <meta name="description" content="Generate a personal cooking to-do list based on your day with this simple AI micro app.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Chef<span>AI</span></h1>
+            <p>Your personalized culinary schedule, generated in seconds.</p>
+        </header>
+
+        <main>
+            <section class="input-section glass-panel">
+                <h2>Tell us about your day</h2>
+                <form id="cooking-form">
+                    <div class="form-group">
+                        <label for="schedule">How busy is your day?</label>
+                        <select id="schedule" name="schedule" required>
+                            <option value="light">Light - I have plenty of time</option>
+                            <option value="moderate" selected>Moderate - Some meetings, normal evening</option>
+                            <option value="busy">Busy - Back-to-back, need quick meals</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budget">Daily Budget ($)</label>
+                        <input type="number" id="budget" name="budget" placeholder="e.g. 30" min="5" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preferences">Dietary Preferences / Restrictions</label>
+                        <input type="text" id="preferences" name="preferences" placeholder="e.g. Vegetarian, no nuts">
+                    </div>
+
+                    <button type="submit" id="generate-btn">
+                        <span class="btn-text">Generate Plan</span>
+                        <div class="loader hidden"></div>
+                    </button>
+                </form>
+            </section>
+
+            <section id="output-section" class="output-section hidden">
+                <div class="output-grid">
+                    <div class="card meal-plan glass-panel">
+                        <h3>🍽️ Meal Plan</h3>
+                        <div id="meal-content" class="content-area"></div>
+                    </div>
+                    
+                    <div class="card groceries glass-panel">
+                        <h3>🛒 Grocery List</h3>
+                        <div id="grocery-content" class="content-area"></div>
+                    </div>
+                    
+                    <div class="card substitutions glass-panel">
+                        <h3>🔄 Substitutions</h3>
+                        <div id="substitutions-content" class="content-area"></div>
+                    </div>
+                    
+                    <div class="card budget glass-panel">
+                        <h3>💰 Budget Feasibility</h3>
+                        <div id="budget-content" class="content-area"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
